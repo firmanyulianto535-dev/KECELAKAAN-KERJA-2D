@@ -1,13 +1,7 @@
-import {
-  AbsoluteFill,
-  Easing,
-  Interactive,
-  interpolate,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { Logo } from "./HelloWorld/Logo";
-import { Title } from "./HelloWorld/Title";
+
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { Scene3D } from "./Scene3D";
 
 export type HelloWorldProps = {
   readonly titleText: string;
@@ -18,61 +12,43 @@ export const HelloWorld: React.FC<HelloWorldProps> = ({
   titleText,
   titleColor,
 }) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-
   return (
-    <AbsoluteFill style={{ backgroundColor: "white" }}>
-      <Interactive.Div
-        name="Content fade"
+    <AbsoluteFill style={{ backgroundColor: "#101923" }}>
+      <AbsoluteFill>
+        <Scene3D />
+      </AbsoluteFill>
+
+      <div
         style={{
           position: "absolute",
-          inset: 0,
-          opacity: interpolate(
-            frame,
-            [durationInFrames - 25, durationInFrames - 15],
-            [1, 0],
-            { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-          ),
+          top: 100,
+          width: "100%",
+          textAlign: "center",
+          color: "#ffcc33",
+          fontSize: 62,
+          fontWeight: 900,
+          fontFamily: "Arial",
+          textShadow: "0 4px 12px black",
         }}
       >
-        <Logo
-          name="Remotion logo"
-            logoColor1="#91EAE4"
-          logoColor2="#86A8E7"
-          style={{
-            translate: interpolate(frame, [25, 55], ["0px 0px", "0px -150px"], {
-              easing: Easing.spring({ damping: 100 }),
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-          }}
-        />
-        <Title
-          name="Welcome title"
-          from={35}
-            titleText={titleText}
-          titleColor={titleColor}
-        />
-        <Interactive.Div
-          name="Editing hint"
-          from={75}
-            style={{
-            fontFamily: "SF Pro Text, Helvetica, Arial, sans-serif",
-            fontSize: 40,
-            textAlign: "center",
-            position: "absolute",
-            bottom: 140,
-            width: "100%",
-            opacity: interpolate(frame, [75, 105], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-          }}
-        >
-          Edit <code style={{ color: "#86A8E7" }}>src/Root.tsx</code> and save to reload.
-        </Interactive.Div>
-      </Interactive.Div>
+        BAHAYA DI TEMPAT KERJA!
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          bottom: 150,
+          width: "100%",
+          textAlign: "center",
+          color: titleColor,
+          fontSize: 48,
+          fontWeight: 900,
+          fontFamily: "Arial",
+          padding: 25,
+        }}
+      >
+        {titleText}
+      </div>
     </AbsoluteFill>
   );
 };
